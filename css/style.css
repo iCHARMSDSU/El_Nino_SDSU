@@ -245,22 +245,12 @@ h3 { font-size: 1.05rem; letter-spacing: -.01em; }
   .footer-inner { grid-template-columns: 1fr; }
 }
 
-/* ===== Added: figure explanations, status box, figure slots, glossary ===== */
+/* ===== Added: figure explanations, figure slots, glossary ===== */
 
 /* "What it shows / How to read" blocks on resource pages */
 .explain { border-left: 3px solid var(--border-strong); padding: .1rem 0 .1rem 1rem; margin: 1.1rem 0; }
 .explain h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); margin-bottom: .25rem; }
 .explain p { margin: 0; }
-
-/* NOAA status box on the 2026/27 page */
-.status { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin: 1.5rem 0; }
-.status-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
-.status-head strong { font-size: 1.05rem; }
-.status-head span { font-size: .85rem; color: var(--text-faint); }
-.status dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .55rem 1.25rem; font-size: .95rem; }
-.status dt { color: var(--text-faint); }
-.status dd { margin: 0; color: var(--text); }
-.status-note { margin: 1rem 0 0; font-size: .85rem; color: var(--text-soft); }
 
 /* Dashed placeholder boxes where Dylan's figures will go */
 .figure-slot { aspect-ratio: 16/9; border: 1px dashed var(--border-strong); border-radius: var(--radius); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem; margin: 1.2rem 0; background: var(--panel); }
