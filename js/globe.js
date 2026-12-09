@@ -83,6 +83,7 @@ async function buildMap() {
     const info = await fetch(GLOBE.LATEST_INFO).then(r => r.json()).catch(() => null);
     label = info ? new Date(info.date + "T12:00:00Z").toLocaleDateString("en-US",
       { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : "";
+    if (info && info.preliminary) label += " (preliminary)";
   } else {
     data = await loadImage(GLOBE.DATA_IMAGE);
   }
