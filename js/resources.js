@@ -229,7 +229,7 @@ const RESOURCES = [
     type: "Image",
     topic: ["Forecasting", "Historical Events"],
     audience: ["General Public", "Students", "Educators"],
-    summary: "NOAA's official outlook puts the middle estimate of this event's peak close to, and slightly above, the strongest El Niño since 1950, with a range that includes weaker and stronger peaks.",
+    summary: "NOAA's December 2026 outlook puts the middle estimate of this event's peak about level with 1997/1998 and 2015/2016 and just below 1982/1983, the strongest El Niño since 1950, with a range that includes both weaker peaks and a new record.",
     imageUrl: "https://dylhahn.github.io/SCIL-ENSO/downloads/roni_vs_past_events.png",
     period: "1972–2027",
     dataSource: "NOAA CPC Relative Oceanic Niño Index (RONI) and official outlook",
