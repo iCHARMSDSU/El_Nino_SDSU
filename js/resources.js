@@ -73,7 +73,7 @@ const RESOURCES = [
     topic: "Historical Events",
     audience: ["General Public", "Students", "Educators"],
     summary: "How the 2026 El Niño compares with four of the strongest events on record, from 1877 to the present.",
-    description: "<p>This animation shows five very strong El Niño events side by side on a globe: 1877–78, 1982–83, 1997–98, 2015–16, and 2026. Each one shows monthly sea surface temperature anomalies across the Pacific. A chart of the regional average then puts all five years on one timeline. In early September 2026, the event was running more than a degree ahead of 2015–16 at the same point, and it set a new daily Niño 3.4 record on September 21.</p>",
+    description: "<p>This animation shows five very strong El Niño events side by side on a globe: 1877–78, 1982–83, 1997–98, 2015–16, and 2026. Each one shows monthly sea surface temperature anomalies across the Pacific. A chart of the regional average then puts all five years on one timeline. In early September 2026, the event was running more than a degree ahead of 2015–16 at the same point, and in the week centred on September 23 its Niño 3.4 value (+3.1 °C) passed the highest in NOAA's weekly record since 1981 (+3.0 °C, November 2015).</p>",
     youtubeId: "yHuUhUuBMwE",
     period: "1877–2026",
     dataSource: "NOAA Global Surface Temperature (NOAAGlobalTemp)",
