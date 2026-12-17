@@ -34,6 +34,8 @@ const GLOBE = {
   START_LON: 210,      // longitude facing the viewer at start (210°E = 150°W)
   TILT: 0.25,          // tilt the north pole toward the viewer, in radians
   SPIN_SPEED: 0.0012,  // radians per frame; 0 = no spin
+  DRAG_SPEED: 0.006,   // radians the globe turns per pixel of mouse/finger drag
+  RETURN_SPEED: 0.05,  // how fast it eases back after letting go (0-1; higher = faster)
   MAP_WIDTH: 4096      // resolution of the combined map (4096 works on most phones)
 };
 
@@ -146,9 +148,11 @@ async function buildMap() {
   sun.position.set(-3, 2, 4);
   scene.add(sun);
 
+  const drag = new THREE.Group();  // holds the user's click-and-drag turn; empty = normal view
+  scene.add(drag);
   const earth = new THREE.Group();
   earth.rotation.x = GLOBE.TILT;
-  scene.add(earth);
+  drag.add(earth);
   const spinner = new THREE.Group();
   spinner.rotation.y = THREE.MathUtils.degToRad(90 - GLOBE.START_LON);  // START_LON faces the viewer
   earth.add(spinner);
@@ -171,9 +175,39 @@ async function buildMap() {
   resize();
   window.addEventListener("resize", resize);
 
+  // Click (or touch) and drag to turn the globe. Let go and it eases back to its normal view.
+  // The globe sits inside a link: a plain click still opens the page, but a drag does not.
+  let dragging = false, lastX = 0, lastY = 0, moved = 0;
+  const turn = new THREE.Quaternion(), home = new THREE.Quaternion();
+  const UP = new THREE.Vector3(0, 1, 0), RIGHT = new THREE.Vector3(1, 0, 0);
+
+  canvas.addEventListener("pointerdown", e => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY; moved = 0;
+    canvas.setPointerCapture(e.pointerId);  // keep following the pointer even if it leaves the globe
+    canvas.classList.add("dragging");
+  });
+  canvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    moved += Math.abs(dx) + Math.abs(dy);
+    drag.quaternion.premultiply(turn.setFromAxisAngle(UP, dx * GLOBE.DRAG_SPEED));     // left/right
+    drag.quaternion.premultiply(turn.setFromAxisAngle(RIGHT, dy * GLOBE.DRAG_SPEED));  // up/down
+  });
+  function release() { dragging = false; canvas.classList.remove("dragging"); }
+  canvas.addEventListener("pointerup", release);
+  canvas.addEventListener("pointercancel", release);
+  const link = box.closest("a");
+  if (link) link.addEventListener("dragstart", e => { if (dragging) e.preventDefault(); });  // don't drag the link itself
+  canvas.addEventListener("click", e => { if (moved > 5) e.preventDefault(); });  // a drag isn't a click
+
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   (function frame() {
-    if (!still) spinner.rotation.y += GLOBE.SPIN_SPEED;
+    if (!dragging) {
+      if (!still) spinner.rotation.y += GLOBE.SPIN_SPEED;
+      if (still) drag.quaternion.copy(home);                 // snap back with no animation
+      else drag.quaternion.slerp(home, GLOBE.RETURN_SPEED);  // ease back to the normal view
+    }
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   })();
